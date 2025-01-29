@@ -2,6 +2,7 @@
 
 ## Goals- The goal of this notebook is to help you review some of the basics of python.
 
+### Fixer-Upper
 ```python
 myage = 50 # Or fill in your age here
 
@@ -14,11 +15,14 @@ factorial(4)
 ```
 The first section included various extremely basic prompts using basic functions such as print and math functions.
 
+### Formatted Printing
 ```python
 # print pi to 5 decimal places
 print(f"pi is approximately equal to: {pi:.5f}")
 ```
 After touching up skills on basic printing we moved onto formatted printing.
+
+### Lists
 ```python
 # Make an empty list and use the append function to add to it the following numbers.
 empty = []
@@ -57,6 +61,8 @@ print(list)
 print(list[1][2])
 ```
 Next we moved onto lists and the various operations involving lists such as appending, sublists, and printing values from lists.
+
+### Loops
 ```python
 # Use a for loop to add up the multiples of 3 that are less than 100.
 total = 0
@@ -73,6 +79,8 @@ while total + i < 100:
 print(total)
 ```
 Next we reviewed how to use loos such as for loops and while loops.
+
+### Conditionals
 ```python
 # Are these two strings equal? If not write some code to figure out what is different.
 x = "00000000000000000000000000000000000000000000000000"
@@ -88,6 +96,8 @@ for i in range(len(x)):
     print(f"x[{i}] and y[{i}] are not equal")
 ```
 One of our last sections was reviewing how to use conditionals and combining them with loops and other functions to solve a problem.
+
+### Plotting
 ```python
 # Your code here
 g = 9.8
