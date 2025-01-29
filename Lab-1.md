@@ -1,6 +1,7 @@
 # Lab 1
 
-## Goals- The goal of this notebook is to help you review some of the basics of python.
+## Goals- 
+The goal of this notebook is to help you review some of the basics of python.
 
 ### Fixer-Upper
 ```python
