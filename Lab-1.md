@@ -1,6 +1,6 @@
-#Lab 1
+# Lab 1
 
-Goals- The goal of this notebook is to help you review some of the basics of python.
+## Goals- The goal of this notebook is to help you review some of the basics of python.
 
 ```python
 myage = 50 # Or fill in your age here
