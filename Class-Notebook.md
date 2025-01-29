@@ -1,4 +1,4 @@
-#Lab 1: 
+#Class Notebook 1: 
 
 Goals- How to solve electrical circuit problems using python.
 
