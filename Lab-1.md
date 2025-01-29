@@ -139,4 +139,6 @@ plt.ylabel("Position (m)")
 plt.grid()
 ```
 ![image](https://github.com/user-attachments/assets/fe5d48c5-409e-4d9d-a243-9dc6436ccabf)
+![image](https://github.com/user-attachments/assets/e07fdad8-5bfb-4278-ac24-83797d1a9c8a)
+
 Finally, we put all of our reviewed knowledge together to solve a kinematic problem and graph the acceleration, Velocity, and position of a ball falling from a cliff.
