@@ -1,6 +1,11 @@
 # Goals- 
 Adapting the Euler Method for Integrating Ordinary Differential Equations
 
+# Background-
+* Ordinary Differential Equation - An ordinary differential equation (ODE) is a differential equation (DE) dependent on only a single independent variable.
+* Taylor Expansion - The expansion of a function is an infinite sum of terms that are expressed in terms of the function's derivatives at a single point
+* The Euler Method - A numerical technique used to approximate the solution to a differential equation by essentially "following the slope" of the derivative at each point.
+
 # Overview- 
 The goal of this lab is to use the Euler method to model system that are changing with time. If we can describe how the system changes with time, then we can determine how the system changes by stepping it forward in time using tiny intervals of time. This is the basic idea behind the Euler method.
 
@@ -40,7 +45,7 @@ def calculate(t, n_nuclei, dt, tau):
     t[i] = t[i-1] + dt
   return t, n_nuclei
 ```
-We then created a calculate function to find all of the measured values of specifically time and number of nuclei once the initial variables were defined.
+We then created a calculate function to find all of the measured values of specifically time and number of nuclei once the initial variables were defined. We do this by calculating the change in time at every point and change in number of nuclei at each point. This creates a slope which is built off of each previous point, all the way to a final point or time.
 
 ```python
 # define initial values
@@ -133,4 +138,4 @@ plt.title('Number of Nuclei vs. Time: 3 Eulers & Analytical')
 ```
 ![image](https://github.com/user-attachments/assets/8eab1b45-92fa-4bda-b1f0-5653a14e8afd)
 
-As shown above, as the number of steps that the function takes to find values through Euler's Method  decreases the curve created by those values gets further and further from the analytical line that the values should follow.
+As shown above, as the number of steps that the function takes to find values through Euler's Method decreases the curve created by those values gets further and further from the analytical line that the values should follow.
