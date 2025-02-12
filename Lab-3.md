@@ -139,3 +139,126 @@ plt.title('Number of Nuclei vs. Time: 3 Eulers & Analytical')
 ![image](https://github.com/user-attachments/assets/8eab1b45-92fa-4bda-b1f0-5653a14e8afd)
 
 As shown above, as the number of steps that the function takes to find values through Euler's Method decreases the curve created by those values gets further and further from the analytical line that the values should follow.
+
+
+### Modeling Air Resistance with the Euler Method
+```python
+# your acceleration function here
+def acceleration(P,m,v):
+  return P/(m*v)
+
+# initialize function here
+def initialize(v0,tmax,dt):
+  nsteps = int(tmax/dt)
+  v = np.zeros(nsteps)
+  t = np.zeros(nsteps)
+  v[0] = v0
+  return t,v
+
+# your calculate function here
+def calculate(t,v,dt,P,m):
+  for i in range(1,len(t)):
+    v[i] = v[i-1] + acceleration(P,m,v[i-1]) * dt
+    t[i] = t[i-1] + dt
+  return t,v
+```
+Through these function we are able to gain a powerful insight of how Euler's method can be used within functions, here we are beginning to model functions to model a cyclist on a road with no air resistance. 
+
+```python
+############################################################
+# This is your main program that will call the functions.
+############################################################
+
+
+# define variables and initial conditions
+
+P = 400
+m = 70
+v0 = 4
+dt = 0.1
+tmax = 200
+
+# call initialize and save output as t,v
+t, v = initialize(v0,tmax,dt)
+# call calculate, and save output as tnoair,vnoair
+tnoair, vnoair = calculate(t,v,dt,P,m)
+
+# plot velocity vs time with a line
+# be sure to label the x and y axes
+# include a legend and figure title
+plt.plot(tnoair, vnoair)
+plt.xlabel("Time (s)")
+plt.ylabel("Velocity (m/s)")
+plt.legend(["Velocity, No Air Res"])
+plt.title("Velocity vs Time")
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/5ef03242-5a39-4297-990e-802edb777862)
+We can see through here how through 2 uses of Euler's method a complex problem like this can be easily modeled.
+
+```python
+# your accel_resist function here
+def accel_resist(P,m,v,B2):
+  return (P/(m*v)) - (B2/m)*v**2
+
+# your calculate_resist function
+def calculate_resist(t,v,dt,P,m,B2):
+  for i in range(1,len(t)):
+    v[i] = v[i-1] + accel_resist(P,m,v[i-1],B2) * dt
+    t[i] = t[i-1] + dt
+  return t,v
+```
+Here again we can see Euler's method as we begin to create functions to model the cyclist with air resistance present this time.
+
+```python
+############################################################
+# This is your main program that will call the functions.
+############################################################
+
+# set up variables
+
+P = 400
+m = 70
+v0 = 4
+dt = 0.1
+tmax = 200
+rho = 1.225
+C = 0.5
+A = 0.33
+
+# calculate B2
+B2 = 0.5*C*rho*A
+
+# call intialize from Part 1, save output as tnoair,vnoair
+t, v = initialize(v0,tmax,dt)
+# calculate the Euler method with no air resistance
+# save output as tnoair, vnoair
+tnoair, vnoair = calculate(t,v,dt,P,m)
+# call intialize, save output as tair,vair
+tair, vair = initialize(v0,tmax,dt)
+# calculate the Euler method WITH air resistance
+# save output as tair, vair
+tair, vair = calculate_resist(tair,vair,dt,P,m,B2)
+
+###############################################################
+# PLOT YOUR RESULTS
+###############################################################
+
+# open a figure, and make your figure size (6,6)
+plt.figure(figsize=(6,6))
+# plot velocity with no air resistance vs time with a solid line
+plt.plot(tnoair, vnoair, ls = 'solid')
+# plot velocity with air resistance vs time with a dashed line
+plt.plot(tair, vair, ls ='dashed')
+# be sure to label the x and y axes
+plt.xlabel("Time (s)")
+plt.ylabel("Velocity (m/s)")
+# include a legend and figure title
+plt.legend(["Velocity, No Air Res", "Velocity, Air Res"])
+plt.title("Velocity vs Time")
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/e1ebd145-6758-4dfe-b0af-1d6ffd9ca89f)
+![image](https://github.com/user-attachments/assets/53420b50-286e-4a62-a870-57c6dae39777)
+
+Finally, above shows the graph created using Euler's method as well as the expected plot and model of the problem. They are shown to be the exact same, vouching for the accuracy and further usefulness of Euler's Method.
