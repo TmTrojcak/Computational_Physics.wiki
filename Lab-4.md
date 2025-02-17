@@ -27,6 +27,7 @@ print(f"Final Course Grade: {final_grade}")
 ```
 We begin this lab with a warm-up, creating a function to calculate the final grade based on how much sections are weighted and the grade that was achieved in those separate section.
 
+### Air Resistance
 ```python
 # calculate B2 here and save it as myB2
 myB2 = 0.5*0.5*1.225*np.pi*(r**2)
@@ -43,6 +44,7 @@ def calculate_horizontal_acceleration(v, vx, m, B2=0):
 ```
 We start the main task of the lab by defining several necessary functions such as the calculations for horizontal and vertical air resistance.
 
+### Projectile Motion
 ```python
 # Function to compute the coefficient of air resistance
 
@@ -126,6 +128,7 @@ plt.show()
 ![image](https://github.com/user-attachments/assets/dc866513-34c2-4d51-b6e2-21467a97fbfa)
 Above shows the graph for how a 2D object moves with a initial velocity at an angle of 30 degrees.
 
+### Multiple Projectiles
 ```python
 theta0_deg_values = np.arange(15, 90, 15)
 
