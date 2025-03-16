@@ -107,3 +107,67 @@ dt = 0.01 # time step in years
 main(x0, y0, v0x, v0y, tmax, dt)
 ```
 ![image](https://github.com/user-attachments/assets/937ed10f-bfda-4b99-a934-39c824b5364c)
+
+As shown in the images above the the orbit has a radius that fluctuates slightly as earth's orbit is not perfectly circular and the velocities change rapidly but always add to 2(pi) since that was what the initial velocity was set to.
+
+### Modifying the initial values
+```python
+x0 = 1 # initial x position in AU
+y0 = 0 # initial y position in AU
+v0x = 0 # initial x velocity in AU/yr
+v0y = 2*np.pi + 1 # initial y velocity in AU/yr
+tmax = 2 # time in years
+dt = 0.01 # time step in years
+
+
+# call main
+main(x0, y0, v0x, v0y, tmax, dt)
+```
+![image](https://github.com/user-attachments/assets/ce68652b-8e8c-490a-8e3b-625b11f335d5)
+
+```python
+x0 = 1 # initial x position in AU
+y0 = 0 # initial y position in AU
+v0x = 0 # initial x velocity in AU/yr
+v0y = 2*np.pi - 1 # initial y velocity in AU/yr
+tmax = 0.7 # time in years
+dt = 0.01 # time step in years
+
+
+# call main
+main(x0, y0, v0x, v0y, tmax, dt)
+```
+![image](https://github.com/user-attachments/assets/f4376c66-8461-422f-81d1-bab392ecc90f)
+
+```python
+x0 = 1 # initial x position in AU
+y0 = 0 # initial y position in AU
+v0x = 0 # initial x velocity in AU/yr
+v0y = 2*np.pi # initial y velocity in AU/yr
+tmax = 3 # time in years
+dt = 0.01 # time step in years
+
+
+# call main
+main(x0, y0, v0x, v0y, tmax, dt)
+```
+![image](https://github.com/user-attachments/assets/66e27631-e104-4161-ad3e-a7521ce7aed1)
+
+The above modifications can tell us a lot about how orbits work and the characteristics of orbits. The first two show how the increase or decrease of velocity can vastly change the radius and the overall shape of the orbit. The third is a showcase of how stable orbits are as even increasing the time that the orbit is plotted there is little to no visible change in the orbit at all.
+
+### Euler vs. Euler-Cromer Method
+```python
+x0 = 1 # initial x position in AU
+y0 = 0 # initial y position in AU
+v0x = 0 # initial x velocity in AU/yr
+v0y = 2*np.pi # initial y velocity in AU/yr
+tmax = 4 # time in years
+dt = 0.01 # time step in years
+
+
+# call main
+main(x0, y0, v0x, v0y, tmax, dt, cromer=False)
+```
+![image](https://github.com/user-attachments/assets/4a78749c-222c-468c-8992-0fa80f1a0fa9)
+
+The final section of the lab shows the differences in using the Euler method compared to the Euler-Cromer method. Like with the simple harmonic oscillator the normal Euler method is not good at modelling orbits as unlike how it is meant to look, with the Euler method the orbit spirals out with an increasing radius.
