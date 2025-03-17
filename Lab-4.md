@@ -147,3 +147,34 @@ plt.show()
 ```
 ![image](https://github.com/user-attachments/assets/486828bc-11aa-4e21-b915-619801ab57e7)
 The code and image above shows the trajectory the 2D object launched at different starting angles. With this the effect of air resistance can be properly observed as without it typically a launch of 45 would yield the maximum distance in the x direction but in the graph the object launched at 30 degrees actually travels further.
+
+### Trajectory without Air Resistance
+```python
+# Set B2 to 0 and copy the data from the previous main cell
+myB2 = 0
+
+m = 5  # Mass of cannonball (kg)
+r = 1  # Radius of cannonball (m)
+v0 = 200  # Initial velocity (m/s)
+theta0_deg = 30  # Launch angle (degrees)
+dt = 0.01  # Time step (seconds)
+
+x_vals, y_vals, vx_vals, vy_vals = calculate(m, r, v0, theta0_deg, dt)
+
+# Print sample results (first 5 values for verification)
+print("X positions:", x_vals[:5])
+print("Y positions:", y_vals[:5])
+print("X velocities:", vx_vals[:5])
+print("Y velocities:", vy_vals[:5])
+
+plt.figure(figsize=(10, 5))
+plt.plot(x_vals, y_vals, label="Cannonball Trajectory", color="b")
+plt.xlabel("Distance (m)")
+plt.ylabel("Height (m)")
+plt.title("Projectile Motion without Air Resistance")
+plt.legend()
+plt.grid()
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/bd64b4ea-9ee0-40ef-9464-26b2a821c7ef)
+As shown in the plot above, making B2 = 0 completely removes any air resistance from the problem as that was the variable that controlled air resistance and removing air resistance removes the force of drag. Because of the lack of a drag force there is no force in the x direction to cause a the ball to slow.
