@@ -57,28 +57,35 @@ def mygauss(x, mean, sigma):
 This section is slightly different as we set out to investigate a Gauss curve using the function above.
 
 ```python
-x = np.linspace(-3, 3, 1000)
-mean = np.mean(x)
-sigma = np.std(x)
+mean = 0
+sigma = 1
+x = np.linspace(-1*sigma, 1*sigma, 1000)
 f = mygauss(x, mean, sigma)
 area = trap(f, x)
 print(f'The area under the gaussian found using the trap function is {area:.5f} compared to the accepted answer of 1.00000')
 
-x = np.linspace(-6, 6, 1000)
-mean = np.mean(x)
-sigma = np.std(x)
-f = mygauss(x, mean, sigma)
-area = trap(f, x)
-print(f'The area under the gaussian found using the trap function is {area:.5f} compared to the accepted answer of 1.00000')
+percent_error = (1 - area)/1 * 100
+print(f'The percent error is {percent_error:.2f}%')
 
-x = np.linspace(-9, 9, 1000)
-mean = np.mean(x)
-sigma = np.std(x)
+mean = 0
+sigma = 1
+x = np.linspace(-2*sigma, 2*sigma, 1000)
 f = mygauss(x, mean, sigma)
 area = trap(f, x)
 print(f'The area under the gaussian found using the trap function is {area:.5f} compared to the accepted answer of 1.00000')
+percent_error = (1 - area)/1 * 100
+print(f'The percent error is {percent_error:.2f}%')
+
+mean = 0
+sigma = 1
+x = np.linspace(-3*sigma, 3*sigma, 1000)
+f = mygauss(x, mean, sigma)
+area = trap(f, x)
+print(f'The area under the gaussian found using the trap function is {area:.5f} compared to the accepted answer of 1.00000')
+percent_error = (1 - area)/1 * 100
+print(f'The percent error is {percent_error:.2f}%')
 ```
-We then test the function several times at different spreads of data. Upon testing this however, no matter how large we make the spread the area underneath is always measured to be 0.91643 which when compared to the accepted value of 1.00000 gets us a percent error of 8.36%.
+We then test the function several times at different spreads of data. Upon testing we can see the same relationship as the half circle as the spread increases the accuracy greatly increases in turn.
 
 ### Part 4: Using Python Built-In Functions
 # import scipy.integrate.trapezoid
@@ -103,9 +110,9 @@ We then use python's built in packages to repeat what our first function does. T
 
 ```python
 # set up x and y arrays for the gaussian
-x = np.linspace(-2, 2, 1000)
-mean = np.mean(x)
-sigma = np.std(x)
+mean = 0
+sigma = 1
+x = np.linspace(-2*sigma, 2*sigma, 1000)
 f = mygauss(x, mean, sigma)
 
 # call scipy.integrate.trapezoid to perform the integration.
@@ -118,7 +125,7 @@ percent_error = (accepted_area - trapAg)/accepted_area * 100
 print(f'The area under the gaussian found using the trap function is {trapAg:.5f}')
 print(f'The percent error is {percent_error:.2f}% when compared to the actual answer of {accepted_area:.5f}')
 ```
-We then use the same built in packages to find the area under a Gaussian curve once more. This gives us an area of 0.91643 once more with a percent error of 8.36% when compared to the actual answer of 1.00000.
+We then use the same built in packages to find the area under a Gaussian curve once more. This gives us an area of 0.95450 once more just like when we used the "mygauss" function with the range -2*sigma, 2*sigma. This answer comes with a percent error of 4.55% when compared to the actual answer of 1.00000.
 
 ### Part 5: Calculating Area Using Monte Carlo
 ```python
