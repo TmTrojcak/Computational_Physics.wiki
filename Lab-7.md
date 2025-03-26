@@ -88,6 +88,7 @@ print(f'The percent error is {percent_error:.2f}%')
 We then test the function several times at different spreads of data. Upon testing we can see the same relationship as the half circle as the spread increases the accuracy greatly increases in turn.
 
 ### Part 4: Using Python Built-In Functions
+```python
 # import scipy.integrate.trapezoid
 from scipy.integrate import trapezoid
 
