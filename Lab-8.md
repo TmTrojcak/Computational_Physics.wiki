@@ -241,3 +241,286 @@ plt.grid()
 We finish off the first part of Lab 8 by plotting the Waveform and the Fourier Transform of trumpet and piano sounds.
 
 ## Lab 08: Part 2
+
+### Part 1: Code Your Own FFT
+```python
+# your function here
+def dft(y):
+  """
+  PARAMETERS
+  y: array giving amplitude at evenly spaced time intervals
+
+  RETURN
+  c: fourier coefficients
+
+  """
+  # you can copy code from the slides
+  N = len(y)
+  c = np.zeros(N//2+1, dtype=complex)
+  for n in range(N//2+1):
+    for m in range(N):
+      c[n] += y[m] * np.exp(-2j*np.pi*m*n/N)
+  return c
+```
+We begin the second part of this lab by trying to gain a deeper understanding of the Fourier Transform function by trying to create our own function.
+
+```python
+# rebuild sum of 3 cosine waves here
+om = np.array([np.pi,2*np.pi,4*np.pi])
+Twave = 2*np.pi/om
+print(Twave)
+amp = [0.5,1,0.75]
+phi = [np.pi/2,np.pi,3*np.pi/2]
+phi = np.zeros(len(om))
+t = np.linspace(0,4,100)
+plt.figure()
+sumwave = np.zeros(len(t))
+for i,o in enumerate(om):
+  y = amp[i]*np.cos(om[i]*t+phi[i])
+  sumwave += y
+  plt.plot(t,y,label=f"cos wave {i+1}")
+plt.plot(t,sumwave,lw='3',color='k',ls='-',label='Sum',alpha=0.5)
+plt.legend()
+```
+![image](https://github.com/user-attachments/assets/706e6611-5ba5-4eec-b70c-7b33834c6e5e)
+
+We set up the testing of our new function by recreating the sumwave from the first part of this lab.
+
+```python
+# pass your y array into your dft function
+c = dft(y)
+
+# compare the output from your function with the output from np.fft.rfft
+# plot the absolute value of the frequency spectrum for both
+# plot your results using points
+
+# np.fft.rfft function results
+N = len(t)
+dt = (t[1]-t[0])*(N-1)
+frequency = np.fft.rfftfreq(N, d = dt)
+Y = np.fft.rfft(sumwave)
+powerY = np.abs(Y)
+
+# dft function results
+C = dft(sumwave)
+powerC = np.abs(C)
+
+# Plot results
+plt.figure()
+plt.plot(frequency, powerY, 'o', label = 'np.fft.rfft')
+plt.plot(frequency, powerC, '.', label = 'dft')
+plt.legend()
+```
+![image](https://github.com/user-attachments/assets/a4e3fa49-8a42-4a67-8f14-1c43ae1888a5)
+
+We test our function and plot it using the sumwave alongside the built in function and we can observe how they achieve the same result, matching up to each other exactly.
+
+```python
+# time how long it takes the dft function to run
+%time a = dft(sumwave)
+
+# time how long it takes the fft fuction to run
+%time b = np.fft.rfft(sumwave)
+```
+Next, we can then test the time it takes for each of these to run to see which is more effective. Even though our function accomplishes the same result we can see how it takes much longer to run at 9.77 ms while the built in function only takes 147 µs.
+
+### Part 2: The Inverse Fourier Transform
+```python
+# your code here
+Y = np.fft.rfft(sumwave)
+Yinv = np.fft.irfft(Y)
+
+# your plot here
+plt.figure()
+plt.plot(t, sumwave, label='original')
+plt.plot(t, Yinv, 'ko', label='inverse fourier')
+plt.legend()
+```
+![image](https://github.com/user-attachments/assets/b2edf53a-bd4b-4867-89ef-11db9cdd90ec)
+
+Like in part 1 of this lab we can use the Inverse Fourier Transform to create a replica of the original sumwave.
+
+### Part 3: Filter out noise from an audio signal
+```python
+# Your code here to construct input signal
+t = np.linspace(0,4,100)
+
+def freq1(t, f = 1, A = 1):
+  freq1 = A*np.cos(2*np.pi*f*t)
+  return freq1
+
+def noise1(t, f = 10, A = 0.1):
+  noise1 = A*np.cos(2*np.pi*f*t)
+  return noise1
+
+def noise2(t, f = 15, A = 0.15):
+  noise2 = A*np.cos(2*np.pi*f*t)
+  return noise2
+
+sumwave2 = freq1(t) + noise1(t) + noise2(t)
+
+# plot the input signal
+plt.figure(figsize=(10,5))
+plt.plot(t, sumwave2)
+```
+![image](https://github.com/user-attachments/assets/181222d4-0a5a-49b4-8348-7ba2a40ef6a3)
+
+We can use the code above to create a simple wave and add other waves onto it with increased frequency and lowered amplitude to add noise onto that original simple wave.
+
+```python
+def filter_noise(y, t, fmax=1):
+  # take the fft
+  Y = np.fft.fft(y)
+  # filter noise - any frequencies above fmax
+  N = len(y)
+  dt = t[1] - t[0]
+  freq = np.fft.fftfreq(N, d=dt)
+
+  Y[np.abs(freq) > fmax] = 0
+  # take the ifft of the filtered wave
+  yfiltered = np.fft.ifft(Y)
+
+  # return results
+  return yfiltered
+
+# Test function
+t = np.linspace(0,4,100)
+yfiltered = filter_noise(sumwave2, t)
+
+plt.figure(figsize=(10,5))
+plt.plot(t, sumwave2, label = 'original signal')
+plt.plot(t, yfiltered, label = 'filtered signal')
+plt.legend()
+plt.xlabel('time (s)')
+plt.ylabel('amplitude')
+```
+![image](https://github.com/user-attachments/assets/8cd6b881-2756-40d1-b3bc-7ab5cd5c79ef)
+
+We can then create a function in order to take a simple wave that has noise within it and filter out that noise to then get the original simple wave again.
+
+### Part 4: Read in wav file and analyze it
+```python
+from IPython.display import Audio,display
+
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/trumpet-C4.wav'
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/violin-C4.wav'
+url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/flute-C4.wav'
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/piano-C4.wav'
+
+# Example of 1 of the audios
+Audio(url=url)
+
+samplerate, signal = wavfile.read('piano-C4.wav')
+# here is an example of how to plot the violin data
+N = len(signal)
+T = 1/samplerate
+t = N/samplerate # length of recording
+t_array = np.arange(0,t,T)
+plt.plot(t_array,signal)
+plt.xlabel("time (sec)")
+plt.ylabel("amplitude")
+```
+![image](https://github.com/user-attachments/assets/e0ce7655-c574-4de2-83c3-abf1d3e10089)
+
+We then can plot the waveform of the .wav file to be able to visualize the sound within the audio.
+
+```python
+samplerate_p, signal_p = wavfile.read('piano-C4.wav')
+samplerate_f, signal_f = wavfile.read('flute-C4.wav')
+samplerate_t, signal_t = wavfile.read('trumpet-C4.wav')
+samplerate_v, signal_v = wavfile.read('violin-C4.wav')
+
+# plot the output from fft (plot power versus frequency) for all 4 instruments
+
+plt.figure(figsize=(10,20))
+
+# Plot Piano
+plt.subplot(8,1,1)
+Np = len(signal_p)
+Tp = 1/samplerate_p
+tp = Np/samplerate_p
+t_arrayp = np.arange(0,tp,Tp)
+plt.plot(t_arrayp,signal_p)
+plt.title('Piano')
+plt.xlabel("time (sec)")
+plt.ylabel("amplitude")
+
+# fft Piano
+Yp = np.fft.fft(signal_p)
+frequencyp = np.fft.fftfreq(Np, d = Tp)
+plt.subplot(8,1,2)
+plt.plot(frequencyp[:Np//2+1],np.abs(Yp[:Np//2+1]))
+plt.title('Piano_fft')
+plt.xlabel("frequency (Hz)")
+plt.xlim(-100,5000)
+plt.ylabel("power")
+
+
+# Plot Flute
+plt.subplot(8,1,3)
+Nf = len(signal_f)
+Tf = 1/samplerate_f
+tf = Nf/samplerate_f
+t_arrayf = np.arange(0,tf,Tf)
+plt.plot(t_arrayf,signal_f)
+plt.title('Flute')
+plt.xlabel("time (sec)")
+plt.ylabel("amplitude")
+
+# fft Flute
+Yf = np.fft.fft(signal_f)
+frequencyf = np.fft.fftfreq(Nf, d = Tf)
+plt.subplot(8,1,4)
+plt.plot(frequencyf[:Nf//2+1],np.abs(Yf[:Nf//2+1]))
+plt.title('Flute_fft')
+plt.xlabel("frequency (Hz)")
+plt.xlim(-100,5000)
+plt.ylabel("power")
+
+# Plot Trumpet
+plt.subplot(8,1,5)
+Nt = len(signal_t)
+Tt = 1/samplerate_t
+tt = Nt/samplerate_t
+t_arrayt = np.arange(0,tt,Tt)
+plt.plot(t_arrayt,signal_t)
+plt.xlabel("time (sec)")
+plt.ylabel("amplitude")
+
+# fft Trumpet
+Yt = np.fft.fft(signal_t)
+frequencyt = np.fft.fftfreq(Nt, d = Tt)
+plt.subplot(8,1,6)
+plt.plot(frequencyt[:Nt//2+1],np.abs(Yt[:Nt//2+1]))
+plt.title('Trumpet_fft')
+plt.xlabel("frequency (Hz)")
+plt.xlim(-100,5000)
+plt.ylabel("power")
+
+# Plot Violin
+plt.subplot(8,1,7)
+Nv = len(signal_v)
+Tv = 1/samplerate_v
+tv = Nv/samplerate_v
+t_arrayv = np.arange(0,tv,Tv)
+plt.plot(t_arrayv,signal_v)
+plt.xlabel("time (sec)")
+plt.ylabel("amplitude")
+
+# fft Violin
+Yv = np.fft.fft(signal_v)
+frequencyv = np.fft.fftfreq(Nv, d = Tv)
+plt.subplot(8,1,8)
+plt.plot(frequencyv[:Nv//2+1],np.abs(Yv[:Nv//2+1]))
+plt.title('Violin_fft')
+plt.xlabel("frequency (Hz)")
+plt.xlim(-100,5000)
+plt.ylabel("power")
+
+plt.tight_layout()
+```
+![image](https://github.com/user-attachments/assets/c9789d8d-fdd1-4295-b674-eae405525558)
+![image](https://github.com/user-attachments/assets/0e5b5e80-110d-48d9-ac77-8019608baa8f)
+
+Finally, we use the Fourier Transform code from earlier in the lab on all of the data from the .wav files and we then plotted the Fourier Transforms alongside the waveforms. This allowed us to visualize the individual frequencies of sound that made up the sounds of the instruments.
+
