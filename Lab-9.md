@@ -1,5 +1,5 @@
 # Goals-
-The goal of this lab is to analyze the seismic data taken in Mexico City at the time of the earthquake in 1985. We will compute the Fourier transform to determine the dominant frequencies in the surface waves. We will compare these frequencies to the natural frequencies of buildings so that we can understand why the 6-15 story buildings were so badly damaged.
+The goal of this lab is to analyze data from an earthquake that hit Mexico city in 1985 and use our knowledge of Fourier Transformations and how they work to calculate the building sizes that are susceptible to collapse from the earthquake.
 
 # Overview-
 
